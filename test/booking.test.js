@@ -113,3 +113,17 @@ test('Narra accepts 8 people and rejects 9 for the same time', async () => {
   const exact = await api('bookings', user, { ...slot, party: 8 });
   assert.equal(exact.status, 201);
 });
+
+
+test('Acacia explains the 12-person limit and allows a corrected booking', async () => {
+  const user = await demo('DEMO-001');
+  const slot = { ...base, room: 2, day: '2027-01-16', start: 9, hours: 1 };
+
+  const rejected = await api('bookings', user, { ...slot, party: 13 });
+  assert.equal(rejected.status, 400);
+  assert.match(rejected.body.error, /Acacia Room fits up to 12 people/);
+  assert.match(rejected.body.error, /You selected 13\b/);
+
+  const corrected = await api('bookings', user, { ...slot, party: 12 });
+  assert.equal(corrected.status, 201);
+});
