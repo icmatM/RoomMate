@@ -70,7 +70,12 @@ export async function reserve(db, member, input, now = ()=>new Date()) {
     if (day===time.today && start<=time.hour) throw new AppError('Choose a future start time.');
     const location = (await tx.query('SELECT * FROM rooms WHERE id=$1 FOR UPDATE',[room])).rows[0];
     if (!location) throw new AppError('Room not found.',404);
-    if (party>location.capacity) throw new AppError('Your group exceeds the room capacity.');
+      if (party > location.capacity) {
+      throw new AppError(
+        location.name + ' Room fits up to ' + location.capacity +
+        ' people. You selected ' + party + '. Choose a larger room or reduce your group size.'
+      );
+    }
     if (start<location.opens || start+hours>location.closes)
       throw new AppError('Your booking must fit within library hours.');
     const {rows} = await tx.query(`SELECT hour FROM sample_blocks WHERE room_id=$1 AND day=$2
