@@ -118,7 +118,7 @@ function results(){
       <div class="details"><h3>${r.name} Room</h3>
         <div class="meta">${r.library} · ${r.floor}</div>
         <p class="equipment">${r.facilities.split(',').join(' &nbsp;·&nbsp; ')}</p>
-        <div class="slotHeading">Start times <small>${hour(r.opens)} – ${hour(r.closes)}</small></div>
+       <div class="slotHeading">Start times (${slots.filter(t => !reason(r,t)).length} available) <small>${hour(r.opens)} – ${hour(r.closes)}</small></div>
         <div class="slots">${slots.map(t=>{
           const why=reason(r,t);
           return `<button data-action="slot" data-arg="${r.id}:${t}" title="${why||'Available'}" aria-label="${r.name} Room, ${hour(t)}, ${why||'Available'}" ${why?'disabled':''}>${hour(t)}</button>`;
