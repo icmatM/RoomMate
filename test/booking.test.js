@@ -101,3 +101,15 @@ test('A stale date or time cannot be booked or cancelled after the start',async(
   const {ref}=await reserve(db,uid,input,earlier);
   await assert.rejects(cancel(db,uid,ref,asOf),/upcoming/);
 });
+
+
+test('Narra accepts 8 people and rejects 9 for the same time', async () => {
+  const user = await demo('DEMO-001');
+  const slot = { ...base, room: 1, day: '2027-01-15', start: 9, hours: 1 };
+
+  const tooMany = await api('bookings', user, { ...slot, party: 9 });
+  assert.equal(tooMany.status, 400);
+
+  const exact = await api('bookings', user, { ...slot, party: 8 });
+  assert.equal(exact.status, 201);
+});
