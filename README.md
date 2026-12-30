@@ -7,16 +7,16 @@ Find a room by date, time, library and group size. Review the documents to bring
 
 This classroom prototype uses sample rooms, schedules, identities and policies. It does not reserve real university facilities. Please use fictional details only.
 
-## Group members
+## Group Members and Contributions
 
-The roles below follow the Phase 1 proposal.
+The following are the final team roles and individual contributions.
 
-| Team member | Project role |
-| --- | --- |
-| Lujain Andam | System Analyst |
-| John Laurence Denore | Project Manager |
-| Maria Abygail Descallar | Tester and Documentation |
-| May Ann Icmat | UI/UX Designer |
+| Team Member | Project Role | Individual Contribution |
+| --- | --- | --- |
+| Lujain Andam | Tester and Documentation | Automated room capacity boundary testing |
+| John Laurence Denore | Project Manager | GitHub Actions and automated testing workflow |
+| Maria Abygail Descallar | System Analyst | Backend room capacity validation feedback |
+| May Ann Icmat | UI/UX Designer | Dynamic room availability counter |
 
 ## Quick start on Windows
 
